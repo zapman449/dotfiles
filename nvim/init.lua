@@ -39,15 +39,15 @@ vim.g.mapleader = ';'
 ---------------------------------
 -- packages
 
--- NOTE: run `:lua vim.pack.update()` after any changes
+-- NOTE: run `:packupdate` after any changes
 vim.pack.add({
-    { src = "https://github.com/cemkagank/apple.nvim" }, 
-    { src = 'https://github.com/romus204/tree-sitter-manager.nvim', version = vim.version.range("1") }, 
+    { src = "https://github.com/cemkagank/apple.nvim" },
+    { src = 'https://github.com/romus204/tree-sitter-manager.nvim', version = vim.version.range("1") },
     { src = 'https://github.com/neovim/nvim-lspconfig', version = vim.version.range("2") },
-    { src = "https://github.com/ibhagwan/fzf-lua" }, 
-    { src = "https://github.com/karb94/neoscroll.nvim" }, -- last commit in 2024 :-(
+    { src = "https://github.com/ibhagwan/fzf-lua" },
+    { src = "https://github.com/karb94/neoscroll.nvim" }, -- last tagged release in 2024 :-(
     -- { src = "https://github.com/rmagatti/gx-extended.nvim",
-    --   version = "68032ffb37c8e53316eba69b51655d854479fdc1" }, -- upstream latest
+    --   version = "68032ffb37c8e53316eba69b51655d854479fdc1" }, -- upstream latest, using my hotfix
     { src = "https://github.com/zapman449/gx-extended.nvim",
       version = "c443f4918aa02f1f3a7d3ecd35eb130a5ed0735e" }, -- locked 2026-06-08 - fix enterprise org
 })
@@ -94,17 +94,6 @@ require('gx-extended').setup{
   open_fn = function(url) vim.ui.open(url) end,
 }
 
--- vim.api.nvim_create_autocmd("FileType", {
---   -- desc = 'enable treesitter highlighting and indents'
---   callback = function(args)
---     local filetype = args.match
---     local lang = vim.treesitter.language.get_lang(filetype)
---     if lang and vim.treesitter.language.add(lang) then
---       vim.treesitter.start()
---     end
---   end
--- })
-
 ---------------------------------
 -- LSP config
 
@@ -112,7 +101,12 @@ require('gx-extended').setup{
 -- Pyright and Python Tree-sitter do not require this.
 vim.g.loaded_python3_provider = 0
 
+vim.lsp.config('gopls', {
+  filetypes = { 'go', 'gomod', 'gowork' },  -- drop 'gotmpl'; Neovim never detects it
+})
+
 vim.lsp.config('yamlls', {
+  filetypes = { 'yaml' },  -- drop compound filetypes no plugin of mine sets
   settings = {
     yaml = {
       schemas = {
@@ -148,7 +142,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
     -- leader-ss to show LSP documentation for function
     vim.keymap.set('n', '<leader>ss', vim.lsp.buf.signature_help, { buffer = args.buf })
-    -- K is the default in 0.10+ on LspAttach, so you can drop the explicit one
   end,
 })
 
