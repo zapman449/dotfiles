@@ -2,7 +2,8 @@ alias baty="bat -l yaml"
 alias batj="bat -l json"
 
 # I need fd to chase hidden files and ignore .gitignore
-alias fd='fd --unrestricted'
+# temporarily ignoreing this to see if it is still useful (suspect it is not)
+# alias fd='fd --unrestricted'
 
 unalias l 2>/dev/null
 unalias ll 2>/dev/null
