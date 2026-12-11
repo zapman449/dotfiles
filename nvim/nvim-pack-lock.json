@@ -1,0 +1,31 @@
+{
+  "plugins": {
+    "apple.nvim": {
+      "rev": "bb6a8dcc904da47601836207aa99278c2bdb6025",
+      "src": "https://github.com/cemkagank/apple.nvim"
+    },
+    "fzf-lua": {
+      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "src": "https://github.com/ibhagwan/fzf-lua"
+    },
+    "gx-extended.nvim": {
+      "rev": "c443f4918aa02f1f3a7d3ecd35eb130a5ed0735e",
+      "src": "https://github.com/zapman449/gx-extended.nvim",
+      "version": "'c443f4918aa02f1f3a7d3ecd35eb130a5ed0735e'"
+    },
+    "neoscroll.nvim": {
+      "rev": "c8d29979cb0cb3a2437a8e0ae683fd82f340d3b8",
+      "src": "https://github.com/karb94/neoscroll.nvim"
+    },
+    "nvim-lspconfig": {
+      "rev": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
+      "src": "https://github.com/neovim/nvim-lspconfig",
+      "version": "2.0.0 - 3.0.0"
+    },
+    "tree-sitter-manager.nvim": {
+      "rev": "023590c8f068788a0513a4409bf37ff7f9d1deff",
+      "src": "https://github.com/romus204/tree-sitter-manager.nvim",
+      "version": "1.0.0 - 2.0.0"
+    }
+  }
+}
