@@ -126,17 +126,19 @@ vim.lsp.enable('yamlls')
 ---------------------------------
 -- keymappings
 
---vim.keymap.set("n", "<leader>gd", "<cmd>tab split | lua vim.lsp.buf.definition()<CR>", {noremap = true, silent = true})
+-- goto defintion - ;gd
 vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {silent = true})
 
--- leader-ff find by files
+-- find by filename - ;ff
 vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<CR>", {silent = true})
 
--- leader-fg find by string (aka grep aka live_grep)
+-- find by string (across files) - ;fg 
 vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>", {silent = true})
 
--- leader-tt to open lsp error message on current word
+-- show error - ;tt
 vim.keymap.set("n", "<leader>tt", vim.diagnostic.open_float, {silent = true})
+
+-- show documentation for func - ;ss
 
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
@@ -145,7 +147,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
--- toggle comment of current line or visual mode selection with cmd-/
+-- toggle comment of current line or visual mode selection - cmd-/
 -- NOTE: these require kitty keyboard protocol (kitty/ghostty/etc)
 vim.keymap.set("v", "<D-/>", "gc",  {remap = true, silent = true, desc = "Toggle comment (visual mode)" })
 vim.keymap.set("n", "<D-/>", "gcc", {remap = true, silent = true, desc = "Toggle comment (normal mode)" })
