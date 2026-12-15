@@ -4,6 +4,10 @@
       "rev": "bb6a8dcc904da47601836207aa99278c2bdb6025",
       "src": "https://github.com/cemkagank/apple.nvim"
     },
+    "diffbandit.nvim": {
+      "rev": "d411668d6bd6b4b0087ada4f0f407d527c0a04cc",
+      "src": "https://github.com/CoreyKaylor/diffbandit.nvim"
+    },
     "fzf-lua": {
       "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
       "src": "https://github.com/ibhagwan/fzf-lua"

@@ -50,6 +50,7 @@ vim.pack.add({
     --   version = "68032ffb37c8e53316eba69b51655d854479fdc1" }, -- upstream latest, using my hotfix
     { src = "https://github.com/zapman449/gx-extended.nvim",
       version = "c443f4918aa02f1f3a7d3ecd35eb130a5ed0735e" }, -- locked 2026-06-08 - fix enterprise org
+    { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
 })
 
 -- monkeypatch the is_dark to not follow defaults, since I use variable mode
@@ -93,6 +94,8 @@ require('gx-extended').setup{
   enable_github_file_line = true,
   open_fn = function(url) vim.ui.open(url) end,
 }
+
+require("diffbandit").setup()
 
 ---------------------------------
 -- LSP config
